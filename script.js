@@ -5,21 +5,33 @@ const toggle = document.querySelector(".menu-toggle");
 const nav = document.querySelector(".nav");
 toggle?.addEventListener("click", () => { const open = nav.classList.toggle("open"); toggle.setAttribute("aria-expanded", String(open)); });
 
+
 const contactOptions = document.createElement("nav");
+contactOptions.className = "quick-contact";
 contactOptions.setAttribute("aria-label", "Contact Felon Online Services");
-contactOptions.style.cssText = "position:fixed;right:16px;bottom:16px;z-index:20;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;max-width:calc(100vw - 32px)";
+
 const contactLinks = [
   { label: "Call us", href: "tel:+254705832766" },
   { label: "Text us", href: "sms:+254705832766?body=Hello%20Felon%20Online%20Services%2C%20I%20would%20like%20to%20ask%20about%20your%20services." },
   { label: "WhatsApp", href: `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Hello Felon Online Services, I would like to ask about your services.")}`, external: true }
 ];
 contactLinks.forEach(({ label, href, external }) => {
-  const link = document.createElement("a"); link.href = href; link.textContent = label;
-  link.style.cssText = "display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 15px;border-radius:999px;background:#101d35;color:#fff;text-decoration:none;font:700 14px Arial,sans-serif;box-shadow:0 5px 18px #09243c40";
+  const link = document.createElement("a");
+  link.className = "quick-contact-link";
+  link.href = href;
+  link.textContent = label;
+
   if (external) { link.target = "_blank"; link.rel = "noopener noreferrer"; }
   contactOptions.append(link);
 });
 document.body.append(contactOptions);
+
+
+const requestedService = new URLSearchParams(window.location.search).get("service");
+const serviceSelect = document.querySelector('#contactForm select[name="service"]');
+if (requestedService && serviceSelect && [...serviceSelect.options].some((option) => option.value === requestedService || option.textContent === requestedService)) {
+  serviceSelect.value = requestedService;
+}
 
 window.Tawk_API = window.Tawk_API || {};
 window.Tawk_LoadStart = new Date();
@@ -29,6 +41,7 @@ tawkScript.src = "https://embed.tawk.to/6b2885a7cdec3343c4b8e1a9/1kab4k5tu";
 tawkScript.charset = "UTF-8";
 tawkScript.setAttribute("crossorigin", "*");
 document.body.append(tawkScript);
+
 
 document.getElementById("contactForm")?.addEventListener("submit", (event) => {
   event.preventDefault();
