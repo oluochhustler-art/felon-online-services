@@ -1,19 +1,26 @@
 // Kenya country code plus the business number, with no + sign or spaces.
 const WHATSAPP_NUMBER = "254705832766";
-
 document.getElementById("year")?.replaceChildren(document.createTextNode(new Date().getFullYear()));
 const toggle = document.querySelector(".menu-toggle");
 const nav = document.querySelector(".nav");
 toggle?.addEventListener("click", () => { const open = nav.classList.toggle("open"); toggle.setAttribute("aria-expanded", String(open)); });
 
-const whatsappButton = document.createElement("a");
-whatsappButton.className = "whatsapp-float";
-whatsappButton.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Hello Felon Online Services, I would like to ask about your services.")}`;
-whatsappButton.target = "_blank";
-whatsappButton.rel = "noopener noreferrer";
-whatsappButton.setAttribute("aria-label", "Chat with Felon Online Services on WhatsApp");
-whatsappButton.textContent = "WhatsApp us";
-document.body.append(whatsappButton);
+const contactOptions = document.createElement("nav");
+contactOptions.setAttribute("aria-label", "Contact Felon Online Services");
+contactOptions.style.cssText = "position:fixed;right:16px;bottom:16px;z-index:20;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;max-width:calc(100vw - 32px)";
+const contactLinks = [
+  { label: "Call us", href: "tel:+254705832766" },
+  { label: "Text us", href: "sms:+254705832766?body=Hello%20Felon%20Online%20Services%2C%20I%20would%20like%20to%20ask%20about%20your%20services." },
+  { label: "WhatsApp", href: `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Hello Felon Online Services, I would like to ask about your services.")}`, external: true }
+];
+contactLinks.forEach(({ label, href, external }) => {
+  const link = document.createElement("a");
+  link.href = href; link.textContent = label;
+  link.style.cssText = "display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 15px;border-radius:999px;background:#101d35;color:#fff;text-decoration:none;font:700 14px Arial,sans-serif;box-shadow:0 5px 18px #09243c40";
+  if (external) { link.target = "_blank"; link.rel = "noopener noreferrer"; }
+  contactOptions.append(link);
+});
+document.body.append(contactOptions);
 
 document.getElementById("contactForm")?.addEventListener("submit", (event) => {
   event.preventDefault();
