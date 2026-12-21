@@ -14,13 +14,21 @@ const contactLinks = [
   { label: "WhatsApp", href: `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Hello Felon Online Services, I would like to ask about your services.")}`, external: true }
 ];
 contactLinks.forEach(({ label, href, external }) => {
-  const link = document.createElement("a");
-  link.href = href; link.textContent = label;
+  const link = document.createElement("a"); link.href = href; link.textContent = label;
   link.style.cssText = "display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 15px;border-radius:999px;background:#101d35;color:#fff;text-decoration:none;font:700 14px Arial,sans-serif;box-shadow:0 5px 18px #09243c40";
   if (external) { link.target = "_blank"; link.rel = "noopener noreferrer"; }
   contactOptions.append(link);
 });
 document.body.append(contactOptions);
+
+window.Tawk_API = window.Tawk_API || {};
+window.Tawk_LoadStart = new Date();
+const tawkScript = document.createElement("script");
+tawkScript.async = true;
+tawkScript.src = "https://embed.tawk.to/6b2885a7cdec3343c4b8e1a9/1kab4k5tu";
+tawkScript.charset = "UTF-8";
+tawkScript.setAttribute("crossorigin", "*");
+document.body.append(tawkScript);
 
 document.getElementById("contactForm")?.addEventListener("submit", (event) => {
   event.preventDefault();
